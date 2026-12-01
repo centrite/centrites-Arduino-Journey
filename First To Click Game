@@ -4,6 +4,7 @@ const int playerOneLED = 11;
 const int playerTwoLED = 10;
 const int playerOneGreen = 9;
 const int playerTwoGreen = 8; 
+const int buzzer = 7;
 void setup() {
   // put your setup code here, to run once:
   pinMode(playerOneButton, INPUT_PULLUP);
@@ -12,6 +13,7 @@ void setup() {
   pinMode(playerTwoLED, OUTPUT);
   pinMode(playerOneGreen, OUTPUT);
   pinMode(playerTwoGreen, OUTPUT);
+  pinMode(buzzer, OUTPUT);
 }
 
 void loop() {
@@ -55,67 +57,92 @@ void loop() {
       digitalWrite(playerOneLED, LOW);
       digitalWrite(playerTwoLED, LOW);
       delay(random(100, 5000));
-      digitalWrite(playerOneGreen, HIGH);
-      digitalWrite(playerTwoGreen, HIGH);
+      if (digitalRead(playerOneButton) == HIGH && digitalRead(playerTwoButton) == HIGH) {
+        digitalWrite(playerOneGreen, HIGH);
+        digitalWrite(playerTwoGreen, HIGH);
 
-      while (digitalRead(digitalRead(playerOneGreen) == HIGH && digitalRead(playerTwoGreen) == HIGH)) {
-        if (digitalRead(playerTwoButton) == LOW && digitalRead(playerOneButton) == LOW) {
-          digitalWrite(playerOneGreen, LOW);
-          digitalWrite(playerTwoGreen, LOW);
-          delay(500);
-          digitalWrite(playerTwoGreen, HIGH);
-          digitalWrite(playerOneGreen, HIGH);
-          delay(200);
-          digitalWrite(playerOneGreen, LOW);
-          digitalWrite(playerTwoGreen, LOW);
-          delay(200);
-          digitalWrite(playerTwoGreen, HIGH);
-          digitalWrite(playerOneGreen, HIGH);
-          delay(200);
-          digitalWrite(playerOneGreen, LOW);
-          digitalWrite(playerTwoGreen, LOW);
-          delay(200);
-          digitalWrite(playerTwoGreen, HIGH);
-          digitalWrite(playerOneGreen, HIGH);
-          delay(1000);
-          break;
-        } else if (digitalRead(playerOneButton) == LOW) {
+        while (digitalRead(digitalRead(playerOneGreen) == HIGH && digitalRead(playerTwoGreen) == HIGH)) {
+          if (digitalRead(playerTwoButton) == LOW && digitalRead(playerOneButton) == LOW) {
+            digitalWrite(playerOneGreen, LOW);
             digitalWrite(playerTwoGreen, LOW);
             delay(500);
-            digitalWrite(playerOneGreen, LOW);
-            delay(200);
+            digitalWrite(playerTwoGreen, HIGH);
             digitalWrite(playerOneGreen, HIGH);
             delay(200);
             digitalWrite(playerOneGreen, LOW);
+            digitalWrite(playerTwoGreen, LOW);
             delay(200);
+            digitalWrite(playerTwoGreen, HIGH);
             digitalWrite(playerOneGreen, HIGH);
             delay(200);
             digitalWrite(playerOneGreen, LOW);
+            digitalWrite(playerTwoGreen, LOW);
             delay(200);
+            digitalWrite(playerTwoGreen, HIGH);
             digitalWrite(playerOneGreen, HIGH);
-            delay(200);
-            digitalWrite(playerOneGreen, LOW);
             delay(1000);
             break;
-        } else if (digitalRead(playerTwoButton) == LOW) {
-            digitalWrite(playerOneGreen, LOW);
-            delay(500);
-            digitalWrite(playerTwoGreen, LOW);
-            delay(200);
-            digitalWrite(playerTwoGreen, HIGH);
-            delay(200);
-            digitalWrite(playerTwoGreen, LOW);
-            delay(200);
-            digitalWrite(playerTwoGreen, HIGH);
-            delay(200);
-            digitalWrite(playerTwoGreen, LOW);
-            delay(200);
-            digitalWrite(playerTwoGreen, HIGH);
-            delay(200);
-            digitalWrite(playerTwoGreen, LOW);
-            delay(1000);
-            break;
+          } else if (digitalRead(playerOneButton) == LOW) {
+              digitalWrite(playerTwoGreen, LOW);
+              delay(500);
+              digitalWrite(playerOneGreen, LOW);
+              delay(200);
+              digitalWrite(playerOneGreen, HIGH);
+              delay(200);
+              digitalWrite(playerOneGreen, LOW);
+              delay(200);
+              digitalWrite(playerOneGreen, HIGH);
+              delay(200);
+              digitalWrite(playerOneGreen, LOW);
+              delay(200);
+              digitalWrite(playerOneGreen, HIGH);
+              delay(200);
+              digitalWrite(playerOneGreen, LOW);
+              delay(1000);
+              break;
+          } else if (digitalRead(playerTwoButton) == LOW) {
+              digitalWrite(playerOneGreen, LOW);
+              delay(500);
+              digitalWrite(playerTwoGreen, LOW);
+              delay(200);
+              digitalWrite(playerTwoGreen, HIGH);
+              delay(200);
+              digitalWrite(playerTwoGreen, LOW);
+              delay(200);
+              digitalWrite(playerTwoGreen, HIGH);
+              delay(200);
+              digitalWrite(playerTwoGreen, LOW);
+              delay(200);
+              digitalWrite(playerTwoGreen, HIGH);
+              delay(200);
+              digitalWrite(playerTwoGreen, LOW);
+              delay(1000);
+              break;
+          }
         }
+      } else if (digitalRead(playerOneButton) == LOW && digitalRead(playerTwoButton) == LOW) {
+        digitalWrite(playerOneLED, HIGH);
+        digitalWrite(playerTwoLED, HIGH);
+        digitalWrite(buzzer, HIGH);
+        delay(1000);
+        digitalWrite(buzzer, LOW);
+        digitalWrite(playerOneLED, LOW);
+        digitalWrite(playerTwoLED, LOW);
+        delay(3000);
+      } else if (digitalRead(playerOneButton) == LOW) {
+        digitalWrite(playerOneLED, HIGH);
+        digitalWrite(buzzer, HIGH);
+        delay(1000);
+        digitalWrite(buzzer, LOW);
+        digitalWrite(playerOneLED, LOW);
+        delay(3000);
+      } else if (digitalRead(playerTwoButton) == LOW) {
+        digitalWrite(playerTwoLED, HIGH);
+        digitalWrite(buzzer, HIGH);
+        delay(1000);
+        digitalWrite(buzzer, LOW);
+        digitalWrite(playerTwoLED, LOW);
+        delay(3000);
       }
     }
   }
